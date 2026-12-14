@@ -1,0 +1,30 @@
+#######################################
+# Syntax Coloring Map For ESP32C3FreqCounter
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+ESP32C3FreqCounter	KEYWORD1
+ESP32C3TestGen	KEYWORD1
+FreqMeasureResult	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+begin	KEYWORD2
+measure	KEYWORD2
+calibrate	KEYWORD2
+resetCalibration	KEYWORD2
+getCalibrationFactor	KEYWORD2
+getCalibrationPpm	KEYWORD2
+setFrequency	KEYWORD2
+stop	KEYWORD2
+getFrequency	KEYWORD2
+parseFrequencyString	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
