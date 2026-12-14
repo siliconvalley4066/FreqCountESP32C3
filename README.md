@@ -60,6 +60,8 @@ To achieve 80MHz SPI sampling on the ESP32-C3, signals must bypass the GPIO Matr
 | **`GPIO 2`** | **Signal Input (`FSPIQ` / MISO)** | Connect **3.3V logic square wave** only (1Hz – 32MHz). |
 | **`GPIO 6`** | **Dummy Clock (`FSPICLK` / SCLK)** | Outputs 80MHz sampling clock. **Leave unconnected (open).** |
 | **`GPIO 3`** | **Test Signal Out (1Hz – 40MHz)** | Jumper directly to `GPIO 2` for self-testing. |
+| **`GPIO 8` / `GPIO 9`** | **I2C OLED (`SDA` / `SCL`)** | *(Optional for `OledCounter`)* Connect 3.3V SSD1306 128×64 display. |
+| **`GPIO 10`** | **Mode Push Button** | *(Optional for `OledCounter`)* Connect tactile switch to `GND` (uses internal pull-up). |
 | **`GND`** | **Common Ground** | Connect to the ground of the signal source. |
 
 ### Alternative Compile Option: 40MHz Any-Pin Mode
@@ -84,6 +86,30 @@ If `GPIO 2` or `GPIO 6` are unavailable on your board, uncomment `#define USE_40
      - `cal 10m` → Calculates the exact ppm correction factor and saves it permanently to NVS flash.
    - **Reset Calibration:**
      - `cal reset` → Resets the calibration factor back to `1.00000000` (0.00 ppm).
+
+---
+
+## Included Examples
+
+This library comes with three ready-to-use example sketches under the `examples/` directory:
+
+1. **`examples/BasicCounter/BasicCounter.ino`**
+   - **Minimal Frequency Counter:** Demonstrates the core `ESP32C3FreqCounter` class without the test signal generator or external display.
+   - Outputs calibrated frequency, effective gate time, and cycle count to the Serial Monitor (`115200 baud`).
+   - Supports basic serial calibration commands (`cal <ref_freq>` and `cal reset`).
+
+2. **`examples/SelfTestCounter/SelfTestCounter.ino`**
+   - **All-in-One Counter & Signal Generator:** Combines `ESP32C3FreqCounter` with `ESP32C3TestGen` (`GPIO 3` test output).
+   - Allows instant self-testing by jumpering `GPIO 3` directly to `GPIO 2`.
+   - Supports real-time test frequency control (`1Hz` – `40MHz`, e.g., `32m`, `500k`, `1`), output stop (`stop`), and NVS ppm calibration via Serial commands.
+
+3. **`examples/OledCounter/OledCounter.ino`**
+   - **Standalone Portable Meter with OLED & Mode Button:** Adds a 128×64 I2C OLED display (`SSD1306` on `SDA: GPIO 8`, `SCL: GPIO 9`) and a tactile push button (`GPIO 10` to `GND`) while retaining full Serial command support.
+   - Pressing the button cycles through three display modes in real time:
+     - **`[FREQ]`:** Large frequency readout (`MHz` / `kHz` / `Hz`), active range, ppm calibration offset, gate time, and total cycles.
+     - **`[PERIOD]`:** Signal period readout (`ns` / `µs` / `ms` / `s`) with frequency in the footer.
+     - **`[DUTY]`:** Estimated duty cycle (`%`) with a visual bar graph and active sampling rate.
+   - *Requires `Adafruit SSD1306` and `Adafruit GFX Library`.*
 
 ---
 
