@@ -24,9 +24,10 @@ Unlike the classic ESP32 or ESP32-S3, the **ESP32-C3 lacks a dedicated Hardware 
 ## How It Works
 
 1. **1-Bit DMA Stream Capture:** The SPI bus continuously samples the input pin (`MISO`) into a 32KB DMA buffer (`262,144 bits`).
-2. **Reciprocal Span Extraction:** An IRAM-resident analyzer scans the buffer to count total rising edges (`0 -> 1`) and locates the exact bit indices of the **first** and **last** rising edges. Partial periods at both ends of the buffer are discarded.
-3. **Multi-Frame Accumulation:** Valid cycle counts ($\Delta C = \text{edges} - 1$) and sample spans ($\Delta S = \text{last\_bit} - \text{first\_bit}$) are accumulated for ~1 second. Any CPU analysis time between DMA transfers is excluded from $\Delta S$, preventing dead-time bias:
-   $$f = \frac{\sum \Delta C \times f_{\text{sample}}}{\sum \Delta S}$$
+2. **Reciprocal Span Extraction:** An IRAM-resident analyzer scans the buffer to count total rising edges (`0 -> 1`) and locates the exact bit indices of the **first** ($B_{\text{first}}$) and **last** ($B_{\text{last}}$) rising edges. Partial periods at both ends of the buffer are discarded.
+3. **Multi-Frame Accumulation:** Valid cycle counts ($\Delta C = N_{\text{edges}} - 1$) and sample spans ($\Delta S = B_{\text{last}} - B_{\text{first}}$) are accumulated for ~1 second. Any CPU analysis time between DMA transfers is excluded from $\Delta S$, preventing dead-time bias:
+
+$$f = \frac{\sum \Delta C \times f_{\text{sample}}}{\sum \Delta S}$$
 
 ---
 
