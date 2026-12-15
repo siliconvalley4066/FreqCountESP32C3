@@ -105,10 +105,14 @@ This library comes with three ready-to-use example sketches under the `examples/
    - Outputs calibrated frequency, effective gate time, and cycle count to the Serial Monitor (`115200 baud`).
    - Supports basic serial calibration commands (`cal <ref_freq>` and `cal reset`).
 
+     <img width="640" height="400" alt="ESP32C3FreqBasic" src="image/ESP32C3FreqBasic.png">
+
 2. **`examples/SelfTestCounter/SelfTestCounter.ino`**
    - **All-in-One Counter & Signal Generator:** Combines `ESP32C3FreqCounter` with `ESP32C3TestGen` (`GPIO 3` test output).
    - Allows instant self-testing by jumpering `GPIO 3` directly to `GPIO 2`.
    - Supports real-time test frequency control (`1Hz` – `40MHz`, e.g., `32m`, `500k`, `1`), output stop (`stop`), and NVS ppm calibration via Serial commands.
+
+     <img width="640" height="400" alt="ESP32C3FreqBasic" src="image/ESP32C3FreqTest.png">
 
 3. **`examples/OledCounter/OledCounter.ino`**
    - **Standalone Portable Meter with OLED & Mode Button:** Adds a 128×64 I2C OLED display (`SSD1306` on `SDA: GPIO 8`, `SCL: GPIO 9`) and a tactile push button (`GPIO 10` to `GND`) while retaining full Serial command support.
@@ -117,6 +121,8 @@ This library comes with three ready-to-use example sketches under the `examples/
      - **`[PERIOD]`:** Signal period readout (`ns` / `µs` / `ms` / `s`) with frequency in the footer.
      - **`[DUTY]`:** Estimated duty cycle (`%`) with a visual bar graph and active sampling rate.
    - *Requires `Adafruit SSD1306` and `Adafruit GFX Library`.*
+
+     <img width="640" height="400" alt="ESP32C3FreqBasic" src="image/ESP32C3FreqOled.png">
 
 ---
 
