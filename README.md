@@ -64,8 +64,15 @@ To achieve 80MHz SPI sampling on the ESP32-C3, signals must bypass the GPIO Matr
 | **`GPIO 10`** | **Mode Push Button** | *(Optional for `OledCounter`)* Connect tactile switch to `GND` (uses internal pull-up). |
 | **`GND`** | **Common Ground** | Connect to the ground of the signal source. |
 
-### Alternative Compile Option: 40MHz Any-Pin Mode
-If `GPIO 2` or `GPIO 6` are unavailable on your board, uncomment `#define USE_40MHZ_ANY_PIN` at the top of the sketch. This routes SPI through the GPIO Matrix on arbitrary pins (`GPIO 4` input / `GPIO 5` dummy SCLK by default) with a 40MHz sampling rate (**~16MHz practical / 20MHz theoretical Nyquist limit**).
+### Alternative Mode: 40MHz Any-Pin Mode (Runtime Argument)
+If `GPIO 2` or `GPIO 6` are unavailable on your board, pass `false` as the third argument (`use80MHz`) to `begin()` along with any free GPIO pins:
+
+```cpp
+// Use GPIO 4 (Input) and GPIO 5 (Dummy SCLK) in 40MHz GPIO-Matrix mode
+freqCounter.begin(4, 5, false);
+```
+
+This routes SPI through the GPIO Matrix on arbitrary pins with a 40MHz sampling rate (**~16MHz practical / 20MHz theoretical Nyquist limit**).
 
 ---
 
